@@ -1,23 +1,24 @@
-package SPEDJob.core.processor
+package OIEJob.core.processor
 
-import SPEDJob.core.utils.ExternalTableCreator
-import SPEDJob.processors._
+import OIEJob.core.utils.ExternalTableCreator
+import OIEJob.processors._
 import org.apache.spark.sql.functions.col
 import org.apache.spark.sql.{DataFrame, SparkSession}
 
-object SPEDProcessorMain {
+object OIEProcessorMain {
   // Lista de tabelas a serem processadas (centralizada para evitar repetição)
   private val TABLES_TO_PROCESS = List(
-    "C100", "C170", "C190", "C197", "E111"
+    "C100", "C170", "C190"
+//    , "C197", "E111"
   )
 
   // Mapeamento de processadores (centralizado)
   private val PROCESSORS = Map(
     "C100" -> OIEC100Processor.config,
     "C170" -> OIEC170Processor.config,
-    "C190" -> OIEC190Processor.config,
-    "C197" -> OIEC197Processor.config,
-    "E111" -> OIEE111Processor.config
+    "C190" -> OIEC190Processor.config
+//    "C197" -> OIEC197Processor.config,
+//    "E111" -> OIEE111Processor.config
   )
 
   def setupSpark(appName: String): SparkSession = {
@@ -32,8 +33,8 @@ object SPEDProcessorMain {
 
   def processInitialData(spark: SparkSession): (DataFrame, Map[String, DataFrame]) = {
     // 1. Processar tabelas principais
-    val r0000 = spark.read.parquet("/datalake/bronze/sources/dbms/oie/SPED_REG_0000")
-    val sped_base = spark.read.parquet("/datalake/bronze/sources/dbms/oie/SPED_BASE")
+    val r0000 = spark.read.parquet("/datalake/bronze/sources/dbms/admoie/SPED_REG_0000")
+    val sped_base = spark.read.parquet("/datalake/bronze/sources/dbms/admoie/SPED_BASE")
 
     // 2. Criar views temporárias
     r0000.createOrReplaceTempView("r0000")
@@ -45,7 +46,7 @@ object SPEDProcessorMain {
       SELECT
         c.*,
         s.PERIODO,
-        s.ULTIMA_EFD,
+        s.ULTIMA_OIE,
         CAST((s.DATAHORA_PROCESSAMENTO / 1000) AS TIMESTAMP) AS DATAHORA_PROCESSAMENTO,
         s.STATUS_PROCESSAMENTO,
         CONCAT(SUBSTRING(CAST(c.DT_INI AS STRING), 5, 4), SUBSTRING(CAST(c.DT_INI AS STRING), 3, 2)) AS PERIODO_0000
@@ -62,12 +63,12 @@ object SPEDProcessorMain {
       .mode("overwrite")
       .option("compression", "lz4") // Compactação LZ4
       .partitionBy("PERIODO") // Estrutura de pastas particionadas
-      .parquet("/datalake/prata/sources/dbms/oie/REG_0000")
-    val r0000Cached = spark.read.parquet("/datalake/prata/sources/dbms/oie/REG_0000").cache()
+      .parquet("/datalake/prata/sources/dbms/admoie/REG_0000")
+    val r0000Cached = spark.read.parquet("/datalake/prata/sources/dbms/admoie/REG_0000").cache()
 
     // 5. Carregar todas as tabelas necessárias
     val referenceData = TABLES_TO_PROCESS.map { table =>
-      val df = spark.read.parquet(s"/datalake/bronze/sources/dbms/oie/SPED_REG_$table")
+      val df = spark.read.parquet(s"/datalake/bronze/sources/dbms/admoie/SPED_REG_$table")
       df.createOrReplaceTempView(s"r$table")
       (s"r$table", df)
     }.toMap
@@ -76,7 +77,7 @@ object SPEDProcessorMain {
   }
 
   def main(args: Array[String]): Unit = {
-    val spark = setupSpark("SPED Processor")
+    val spark = setupSpark("OIE Processor")
 
     // Carregar todos os dados de referência
     val (r0000Cached, referenceData) = processInitialData(spark)
@@ -84,7 +85,7 @@ object SPEDProcessorMain {
     // Processar todas as tabelas na ordem definida
     TABLES_TO_PROCESS.foreach { processorKey =>
       PROCESSORS.get(processorKey).foreach { config =>
-        val processor = new SPEDAbstractProcessor(spark) {}
+        val processor = new OIEAbstractProcessor(spark) {}
         processor.process(referenceData + ("r0000" -> r0000Cached), config)
       }
     }

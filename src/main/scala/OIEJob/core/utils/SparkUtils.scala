@@ -1,4 +1,4 @@
-package SPEDJob.core.utils
+package OIEJob.core.utils
 
 import org.apache.spark.sql.SparkSession
 

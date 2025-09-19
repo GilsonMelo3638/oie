@@ -1,11 +1,11 @@
-package SPEDJob.processors
+package OIEJob.processors
 
-import SPEDJob.core.processor.SPEDBaseProcessor
-import SPEDJob.models.SPEDConfig
+import OIEJob.core.processor.OIEBaseProcessor
+import OIEJob.models.OIEConfig
 
-object OIEE111Processor extends SPEDBaseProcessor {
+object OIEE111Processor extends OIEBaseProcessor {
   override def registro: String = "E111"
-  val config: SPEDConfig = super.config(
+  val config: OIEConfig = super.config(
     """
         SELECT
           s.ID_PAI,
@@ -16,7 +16,7 @@ object OIEE111Processor extends SPEDBaseProcessor {
           s.COD_AJ_APUR,
           s.DESCR_COMPL_AJ,
           CAST(s.VL_AJ_APUR AS DECIMAL(18, 2)) AS VL_AJ_APUR,
-          c.ULTIMA_EFD,
+          c.ULTIMA_OIE,
           c.PERIODO_0000,
           c.CPF AS CPF_0000,
           c.CNPJ AS CNPJ_0000,

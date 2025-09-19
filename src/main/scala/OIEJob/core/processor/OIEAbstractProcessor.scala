@@ -1,10 +1,10 @@
-package SPEDJob.core.processor
+package OIEJob.core.processor
 
-import SPEDJob.models.SPEDConfig
+import OIEJob.models.OIEConfig
 import org.apache.spark.sql.functions._
 import org.apache.spark.sql.{DataFrame, SparkSession}
 
-abstract class SPEDAbstractProcessor(spark: SparkSession) {
+abstract class OIEAbstractProcessor(spark: SparkSession) {
 
   protected def readInput(inputPath: String): DataFrame = {
     spark.read.parquet(inputPath)
@@ -60,7 +60,7 @@ abstract class SPEDAbstractProcessor(spark: SparkSession) {
    */
   def process(
                referenceData: Map[String, DataFrame],
-               config: SPEDConfig,
+               config: OIEConfig,
                outputPathOverride: Option[String] = None,
                writeResult: Boolean = true
              ): DataFrame = {

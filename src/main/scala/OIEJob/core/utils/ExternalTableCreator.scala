@@ -1,4 +1,4 @@
-package SPEDJob.core.utils
+package OIEJob.core.utils
 
 import org.apache.spark.SparkConf
 import org.apache.spark.sql.SparkSession
@@ -54,8 +54,9 @@ object ExternalTableCreator {
 
   def main(args: Array[String]): Unit = {
     val datasets = List(
-      ("sped", "hdfs:///datalake/prata/sources/dbms/oie", List(
-        "REG_C100", "REG_C170", "REG_C190", "REG_C197", "REG_E111"
+      ("oie", "hdfs:///datalake/prata/sources/dbms/admoie", List(
+       "REG_C100", "REG_C170", "REG_C190"
+        //"REG_C197", "REG_E111"
       ))
     )
 

@@ -52,7 +52,7 @@ object ExternalTableCreatorHom {
 
   def main(args: Array[String]): Unit = {
     val datasets = List(
-      ("sped", "hdfs:///datalake/prata/sources/dbms/ADMSPED", List(
+      ("sped", "hdfs:///datalake/prata/sources/dbms/admoie", List(
         "REG_9900",
         "REG_B030",
         "REG_B035",

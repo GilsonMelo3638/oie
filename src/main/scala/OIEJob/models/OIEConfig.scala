@@ -1,6 +1,6 @@
 package OIEJob.models
 
-case class SPEDConfig(
+case class OIEConfig(
                        inputPath: String,
                        outputPath: String,
                        query: String

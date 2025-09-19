@@ -1,19 +1,19 @@
-package SPEDJob.core.processor
+package OIEJob.core.processor
 
-import SPEDJob.models.SPEDConfig
+import OIEJob.models.OIEConfig
 
-trait SPEDBaseProcessor {
+trait OIEBaseProcessor {
   // Método abstrato que cada processador deve implementar
   def registro: String
 
   // Métodos para gerar caminhos automaticamente
   protected def inputPath: String =
-    s"/datalake/bronze/sources/dbms/oie/SPED_REG_$registro"
+    s"/datalake/bronze/sources/dbms/admoie/SPED_REG_$registro"
 
   protected def outputPath: String =
-    s"/datalake/prata/sources/dbms/oie/REG_$registro"
+    s"/datalake/prata/sources/dbms/admoie/REG_$registro"
 
   // Método para criar a configuração
-  def config(query: String): SPEDConfig =
-    SPEDConfig(inputPath, outputPath, query)
+  def config(query: String): OIEConfig =
+    OIEConfig(inputPath, outputPath, query)
 }

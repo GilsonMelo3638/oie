@@ -1,11 +1,11 @@
-package SPEDJob.processors
+package OIEJob.processors
 
-import SPEDJob.core.processor.SPEDBaseProcessor
-import SPEDJob.models.SPEDConfig
+import OIEJob.core.processor.OIEBaseProcessor
+import OIEJob.models.OIEConfig
 
-object OIEC100Processor extends SPEDBaseProcessor {
+object OIEC100Processor extends OIEBaseProcessor {
   override def registro: String = "C100"
-  val config: SPEDConfig = super.config(
+  val config: OIEConfig = super.config(
     """
       SELECT
           s.ID_PAI,
@@ -41,7 +41,7 @@ object OIEC100Processor extends SPEDBaseProcessor {
           CAST(s.VL_COFINS AS DECIMAL(18, 2)) AS VL_COFINS,
           CAST(s.VL_PIS_ST AS DECIMAL(18, 2)) AS VL_PIS_ST,
           CAST(s.VL_COFINS_ST AS DECIMAL(18, 2)) AS VL_COFINS_ST,
-          c.ULTIMA_EFD,
+          c.ULTIMA_OIE,
           c.PERIODO_0000,
           c.CPF AS CPF_0000,
           c.CNPJ AS CNPJ_0000,
