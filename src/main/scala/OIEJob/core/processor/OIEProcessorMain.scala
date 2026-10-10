@@ -8,15 +8,24 @@ import org.apache.spark.sql.{DataFrame, SparkSession}
 object OIEProcessorMain {
   // Lista de tabelas a serem processadas (centralizada para evitar repetição)
   private val TABLES_TO_PROCESS = List(
-    "C100", "C170", "C190"
+    "C100", "C170", "C175", "C179", "C190", "E200",
+     "E210", "E220", "E230", "E240", "E250"
 //    , "C197", "E111"
-  )
+)
 
   // Mapeamento de processadores (centralizado)
   private val PROCESSORS = Map(
-    "C100" -> OIEC100Processor.config,
+   "C100" -> OIEC100Processor.config,
     "C170" -> OIEC170Processor.config,
-    "C190" -> OIEC190Processor.config
+    "C175" -> OIEC175Processor.config,
+    "C179" -> OIEC179Processor.config,
+    "C190" -> OIEC190Processor.config,
+    "E200" -> OIEE200Processor.config,
+    "E210" -> OIEE210Processor.config,
+    "E220" -> OIEE220Processor.config,
+    "E230" -> OIEE230Processor.config,
+    "E240" -> OIEE240Processor.config,
+    "E250" -> OIEE250Processor.config,
 //    "C197" -> OIEC197Processor.config,
 //    "E111" -> OIEE111Processor.config
   )

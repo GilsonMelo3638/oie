@@ -53,7 +53,9 @@ object ExternalTableCreator {
   def main(args: Array[String]): Unit = {
     val datasets = List(
       ("sped", "hdfs:///datalake/prata/sources/dbms/admoie", List(
-        "REG_C100", "REG_C170", "REG_C190", "REG_C197", "REG_E111"
+        "REG_0000", "REG_C100", "REG_C170", "REG_C175", "REG_C179", "REG_C190", "REG_E200", "REG_E220", "REG_E230", "REG_E240", "REG_E250"
+//        ,
+//        "REG_E111"
       ))
     )
 

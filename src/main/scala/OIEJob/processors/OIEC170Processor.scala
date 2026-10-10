@@ -5,6 +5,7 @@ import OIEJob.models.OIEConfig
 
 object OIEC170Processor extends OIEBaseProcessor {
   override def registro: String = "C170"
+
   val config: OIEConfig = super.config(
     """
       SELECT
